@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ferrari | Drive the Legend</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      scroll-behavior: smooth;
+      background-color: #000;
+    }
+
+    .hero {
+      background: url(ferrari.avif) no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px;
+      color: white;
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    .hero-content {
+      z-index: 2;
+      max-width: 600px;
+      animation: slideIn 1.5s ease forwards;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      color: #ff2d2d;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #ddd;
+      margin-bottom: 30px;
+    }
+
+    .hero a {
+      padding: 12px 25px;
+      background-color: #ff2d2d;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: 0.3s ease;
+    }
+
+    .hero a:hover {
+      background-color: white;
+      color: #ff2d2d;
+    }
+
+    #models {
+      padding: 60px;
+      background: #111;
+      color: white;
+      background: url(ferrari\ pista\ spider.jpeg) no-repeat center center/cover;
+      align-items:horizontal;
+    }
+
+    .car-card {
+      width: 300px;
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 20px;
+      display: inline-block;
+      vertical-align: top;
+      align-items: horizontal;
+      
+    }
+
+    .car-card img {
+      width: 100%;
+    }
+
+    .car-card .details {
+      padding: 16px;
+      margin: 10px;
+      border: 100px;
+    }
+
+    .car-card h3 {
+      color: #fff;
+      align-items: center;
+    }
+
+    .view-3d-btn {
+      margin-top: 10px;
+      background: #ff2d2d;
+      padding: 10px;
+      text-align: center;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .view-3d-btn:hover {
+      background: #e02222;
+    }
+
+    /* Popup Styles */
+    #popupContainer {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.95);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #popupContent {
+      position: relative;
+      width: 90%;
+      height: 90%;
+    }
+
+    #popupContent iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 12px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+      z-index: 10000;
+    }
+
+    @keyframes slideIn {
+      0% {
+        transform: translateY(60px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Unleash the Ferrari</h1>
+      <p>Experience raw power, design perfection, and unbeatable speed. Welcome to the Ferrari lifestyle.</p>
+      <a href="#models">Explore Models</a>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section id="models" >
+    <h2 style=" color: #ff2d2d; font-size: 2.5rem; align-items: horizontal;">Explore Ferrari Models</h2>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+
+      <!-- SF90 -->
+      <div class="car-card">
+        <img src="ferrari SF90 Stradle.jpeg" alt="SF90 Stradale">
+        <div class="details">
+          <h3>SF90 Stradale</h3>
+          <p>Ferrari's hybrid hypercar with jaw-dropping performance.</p>
+          <ul style="line-height: 1.6; color: #ccc;">
+            <li><strong>Engine:</strong> 4.0L Twin-Turbo V8 + 3 Electric Motors</li>
+            <li><strong>Total Power:</strong> 986 hp</li>
+            <li><strong>Top Speed:</strong> 340 km/h</li>
+            <li><strong>0–100 km/h:</strong> 2.5 sec</li>
+          </ul>
+          <div class="view-3d-btn" onclick="openModel('https://sketchfab.com/models/833c5e9fb6f945cc82450fffbb96e77b/embed')">View 3D Model</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Ferrari 812 Superfast Card -->
+<div class="car-card">
+  <img src="ferrari 812 superfast.jpeg" alt="Ferrari 812 Superfast" style="bottom: 250px;">
+  <div class="details">
+    <h3>Ferrari 812 Superfast</h3>
+    <p>Naturally aspirated V12 grand tourer delivering breathtaking performance.</p>
+    <ul style="line-height:1.6;color:#ccc;">
+      <li><strong>Engine:</strong> 6.5L V12</li>
+      <li><strong>Power:</strong> 789 hp</li>
+      <li><strong>Top Speed:</strong> ~340 km/h</li>
+      <li><strong>0–100 km/h:</strong> 2.9 seconds</li>
+    </ul>
+    <div class="view-3d-btn" onclick="openModel('https://sketchfab.com/models/6716d40cad6c4f7db9c42e2db3a94ce3/embed')">
+      View 3D Model
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- SF90 -->
+  <div class="car-card">
+    <!-- SF90 content -->
+  </div>
+
+  <!-- Ferrari 812 Superfast Card -->
+  <div class="car-card">
+    <!-- 812 Superfast content -->
+  </div>
+
+  <!-- Ferrari 296 GTB Card -->
+  <div class="car-card">
+    <img src="ferrari296 gtb.jpeg" alt="296 GTB" style="width: 100%;">
+    <div class="details">
+      <h3>296 GTB</h3>
+      <p>Compact hybrid V6 masterpiece with thrilling dynamics.</p>
+      <ul style="line-height: 1.8; color: #ccc;">
+        <li><strong>Engine:</strong> 3.0L V6 PHEV</li>
+        <li><strong>Horsepower:</strong> 819 hp</li>
+        <li><strong>Top Speed:</strong> 330 km/h</li>
+        <li><strong>0–100 km/h:</strong> 2.9 seconds</li>
+      </ul>
+      <div class="view-3d-btn"
+           onclick="openModel('https://sketchfab.com/models/cbdfbb31260f43dc951adbe4b6437d08/embed')">
+        View 3D Model
+      </div>
+    </div>
+  </div>
+
+  <!-- Ferrari Roma Card -->
+   <center>
+  <div class="car-card">
+    <img src="ferrari roma.jpeg" alt="Ferrari Roma" style="width: 100%;">
+    <div class="details">
+      <h3>Ferrari Roma</h3>
+      <p>Modern elegance meets Ferrari's GT heritage.</p>
+      <ul style="line-height: 1.8; color: #ccc;">
+        <li><strong>Engine:</strong> 3.9L Twin-Turbo V8</li>
+        <li><strong>Horsepower:</strong> 612 hp</li>
+        <li><strong>Top Speed:</strong> 320 km/h</li>
+        <li><strong>0–100 km/h:</strong> 3.4 seconds</li>
+      </ul>
+      <div class="view-3d-btn"
+           onclick="openModel('https://sketchfab.com/models/3a567b37a20b47cab69d572a4d421de4/embed')">
+        View 3D Model
+      </div>
+      
+    </div>
+  </div>
+
+</div>
+</center>
+
+
+  </section>
+
+  <!-- 3D POPUP -->
+  <div id="popupContainer">
+    <div class="close-btn" onclick="closeModel()">×</div>
+    <div id="popupContent">
+      <iframe id="modelIframe" src="" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    function openModel(embedUrl) {
+      document.getElementById('modelIframe').src = embedUrl;
+      document.getElementById('popupContainer').style.display = 'flex';
+    }
+
+    function closeModel() {
+      document.getElementById('popupContainer').style.display = 'none';
+      document.getElementById('modelIframe').src = '';
+    }
+  </script>
+
+</body>
+</html>
